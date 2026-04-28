@@ -10,26 +10,20 @@ export default function LoginPage() {
 
   async function handleLogin(e) {
     e.preventDefault()
-
     if (!email.trim() || !password.trim()) {
       alert('Preencha e-mail e senha.')
       return
     }
-
     setLoading(true)
-
     const { error } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
     })
-
     setLoading(false)
-
     if (error) {
       alert('Erro ao entrar: ' + error.message)
       return
     }
-
     navigate('/arenas')
   }
 
@@ -37,110 +31,129 @@ export default function LoginPage() {
     <div
       style={{
         minHeight: '100vh',
-        display: 'grid',
-        placeItems: 'center',
-        background:
-          'linear-gradient(180deg, #fff7ed 0%, #f8fafc 22%, #eff6ff 100%)',
-        padding: '24px',
+        background: 'linear-gradient(135deg, #0f172a 0%, #1d4ed8 50%, #f97316 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '20px',
       }}
     >
       <div
         style={{
-          width: '100%',
-          maxWidth: '460px',
-          background: '#fff',
+          background: '#ffffff',
           borderRadius: '28px',
-          border: '1px solid #e5e7eb',
-          boxShadow: '0 18px 40px rgba(15, 23, 42, 0.12)',
-          overflow: 'hidden',
+          padding: '40px',
+          width: '100%',
+          maxWidth: '420px',
+          boxShadow: '0 24px 48px rgba(15, 23, 42, 0.3)',
+          display: 'grid',
+          gap: '24px',
         }}
       >
-        <div
-          style={{
-            padding: '28px',
-            background:
-              'linear-gradient(135deg, #0f172a 0%, #1d4ed8 38%, #f97316 100%)',
-            color: '#fff',
-            display: 'grid',
-            gap: '10px',
-          }}
-        >
-          <div
-            style={{
-              width: '54px',
-              height: '54px',
-              borderRadius: '18px',
-              background: 'rgba(255,255,255,0.16)',
-              display: 'grid',
-              placeItems: 'center',
-              fontSize: '26px',
-            }}
-          >
-            🎾
-          </div>
-
+        <div style={{ textAlign: 'center', display: 'grid', gap: '8px' }}>
+          <div style={{ fontSize: '40px' }}>🎾</div>
           <h1
             style={{
               margin: 0,
-              fontSize: '32px',
-              lineHeight: 1.05,
+              fontSize: '26px',
               fontWeight: 900,
+              color: '#0f172a',
             }}
           >
-            Entrar no BT Manager
+            BT Manager
           </h1>
-
           <p
             style={{
               margin: 0,
-              color: 'rgba(255,255,255,0.86)',
-              lineHeight: 1.6,
-              fontSize: '15px',
+              fontSize: '14px',
+              color: '#64748b',
+              fontWeight: 600,
             }}
           >
             Acesse o painel de arenas, categorias e torneios.
           </p>
         </div>
 
-        <div style={{ padding: '28px', display: 'grid', gap: '16px' }}>
-          <form onSubmit={handleLogin} style={{ display: 'grid', gap: '12px' }}>
+        <form onSubmit={handleLogin} style={{ display: 'grid', gap: '14px' }}>
+          <div style={{ display: 'grid', gap: '6px' }}>
+            <label
+              style={{
+                fontSize: '13px',
+                fontWeight: 800,
+                color: '#334155',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+              }}
+            >
+              E-mail
+            </label>
             <input
-              className="input"
               type="email"
-              placeholder="Seu e-mail"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              placeholder="seu@email.com"
+              required
+              style={inputStyle}
             />
+          </div>
 
+          <div style={{ display: 'grid', gap: '6px' }}>
+            <label
+              style={{
+                fontSize: '13px',
+                fontWeight: 800,
+                color: '#334155',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+              }}
+            >
+              Senha
+            </label>
             <input
-              className="input"
               type="password"
-              placeholder="Sua senha"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              required
+              style={inputStyle}
             />
+          </div>
 
-            <button className="btn btn-primary" type="submit" disabled={loading}>
-              {loading ? 'Entrando...' : 'Entrar'}
-            </button>
-          </form>
-
-          <div
+          <button
+            type="submit"
+            disabled={loading}
             style={{
+              border: 'none',
+              background: loading
+                ? '#94a3b8'
+                : 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+              color: '#ffffff',
+              borderRadius: '14px',
               padding: '14px',
-              borderRadius: '18px',
-              background: '#f8fafc',
-              border: '1px solid #e2e8f0',
-              color: '#64748b',
-              fontSize: '13px',
-              lineHeight: 1.6,
-              fontWeight: 700,
+              fontSize: '15px',
+              fontWeight: 900,
+              cursor: loading ? 'not-allowed' : 'pointer',
+              boxShadow: loading ? 'none' : '0 12px 24px rgba(249, 115, 22, 0.28)',
+              marginTop: '6px',
             }}
           >
-            Use a conta cadastrada no Supabase para liberar o acesso ao sistema.
-          </div>
-        </div>
+            {loading ? 'Entrando...' : 'Entrar'}
+          </button>
+        </form>
       </div>
     </div>
   )
+}
+
+const inputStyle = {
+  width: '100%',
+  border: '1px solid #cbd5e1',
+  background: '#f8fafc',
+  borderRadius: '14px',
+  padding: '12px 14px',
+  fontSize: '14px',
+  fontWeight: 600,
+  color: '#0f172a',
+  outline: 'none',
+  boxSizing: 'border-box',
 }
